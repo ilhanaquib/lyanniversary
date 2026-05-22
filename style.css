@@ -1,0 +1,273 @@
+/* --- Reset & Core Layout --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #fff0f3 0%, #e2eafc 50%, #ccdbfd 100%);
+    color: #4a5d6e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- Floating Background Hearts --- */
+.hearts-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    bottom: -10%;
+    font-size: 24px;
+    opacity: 0.6;
+    animation: floatUp 8s ease-in-out infinite;
+}
+
+.heart:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 7s;
+}
+
+.heart:nth-child(2) {
+    left: 25%;
+    animation-delay: 2s;
+    animation-duration: 9s;
+    font-size: 30px;
+}
+
+.heart:nth-child(3) {
+    left: 50%;
+    animation-delay: 4s;
+    animation-duration: 6s;
+}
+
+.heart:nth-child(4) {
+    left: 75%;
+    animation-delay: 1s;
+    animation-duration: 10s;
+    font-size: 35px;
+}
+
+.heart:nth-child(5) {
+    left: 85%;
+    animation-delay: 5s;
+    animation-duration: 8s;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.7;
+    }
+
+    90% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* --- Continuous Track Animation --- */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* --- Carousel Container --- */
+.carousel-container {
+    width: 100%;
+    overflow: hidden;
+    background-color: #64819c;
+    border-top: 4px dashed #ffb3c1;
+    border-bottom: 4px dashed #ffb3c1;
+    padding: 12px 0;
+    display: flex;
+    box-shadow: 0 4px 10px rgba(100, 129, 156, 0.2);
+    z-index: 10;
+}
+
+.carousel-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 25s linear infinite;
+}
+
+.carousel-track:hover {
+    animation-play-state: paused;
+}
+
+.carousel-track img {
+    height: 120px;
+    width: 180px;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 12px;
+    border: 4px solid #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+/* --- Main Content Area --- */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+    z-index: 10;
+}
+
+h1 {
+    font-size: calc(1.6rem + 1.2vw);
+    /* Responsive fluid font sizing */
+    color: #44607a;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0px #fff, 4px 4px 0px #ffccd5;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+/* Cutesy Love Patch Text Box */
+.text-box {
+    background: #ffffff;
+    color: #4a5d6e;
+    padding: 30px 25px;
+    border-radius: 24px;
+    border: 3px dashed #ff85a1;
+    outline: 6px solid #ffffff;
+    box-shadow: 0 12px 30px rgba(255, 133, 161, 0.15);
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.letter-salutation {
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #44607a;
+    font-size: 1.25rem;
+}
+
+.letter-paragraph {
+    margin-bottom: 15px;
+    text-align: justify;
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+.letter-closing {
+    text-align: right;
+    font-weight: bold;
+    font-size: 1.15rem;
+    color: #ff6384;
+    margin-bottom: 10px;
+}
+
+/* Cute music button inside the text box */
+.love-button {
+    margin-top: 15px;
+    padding: 12px 28px;
+    background: #ff85a1;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 133, 161, 0.3);
+    transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
+    width: 100%;
+    max-width: 280px;
+    /* Keeps button neat on desktop */
+}
+
+.love-button:hover {
+    background: #ff6384;
+    transform: scale(1.03);
+}
+
+.love-button.playing {
+    background: #64819c;
+    opacity: 0.9;
+}
+
+/* Audio Player Container */
+.audio-container {
+    background: #ffffff;
+    padding: 10px 15px;
+    border-radius: 40px;
+    border: 2px dashed #ffb3c1;
+    box-shadow: 0 6px 15px rgba(255, 179, 193, 0.2);
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    /* Prevents horizontal overflow on tiny devices */
+}
+
+audio {
+    outline: none;
+    filter: sepia(30%) saturate(80%) hue-rotate(310deg);
+    max-width: 100%;
+}
+
+/* --- Media Queries for Extra Responsive Fine-Tuning --- */
+@media (max-width: 576px) {
+    .carousel-container {
+        padding: 8px 0;
+    }
+
+    /* Make images slightly smaller on small mobile devices to fit beautifully */
+    .carousel-track img {
+        height: 90px;
+        width: 135px;
+        border-radius: 8px;
+        border-width: 3px;
+    }
+
+    .main-content {
+        padding: 20px 12px;
+    }
+
+    .text-box {
+        padding: 22px 18px;
+        border-radius: 20px;
+        outline-width: 4px;
+    }
+
+    .letter-paragraph {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        text-align: left;
+        /* Justified text can look awkward on narrow screens */
+    }
+}
